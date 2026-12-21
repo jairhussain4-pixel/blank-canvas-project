@@ -1,19 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { funnelHtmlForPath, funnelHtmlResponse } from "../lib/funnel";
+
+const INDEX_HTML = funnelHtmlForPath("/") ?? "";
+
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Página Branca" },
-      { name: "description", content: "Uma página totalmente branca, sem conteúdo." },
-      { property: "og:title", content: "Página Branca" },
-      { property: "og:description", content: "Uma página totalmente branca, sem conteúdo." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: Index,
+  server: {
+    handlers: {
+      GET: () => funnelHtmlResponse(INDEX_HTML),
+      HEAD: () => funnelHtmlResponse(INDEX_HTML, "HEAD"),
+    },
+  },
+  component: FunnelIndexFallback,
 });
 
-function Index() {
-  return <main aria-label="Página branca" className="min-h-screen bg-background" />;
+function FunnelIndexFallback() {
+  return (
+    <iframe
+      title="Tempo de Prosperar"
+      src="/index.html"
+      style={{ border: 0, width: "100%", minHeight: "100vh" }}
+    />
+  );
 }
