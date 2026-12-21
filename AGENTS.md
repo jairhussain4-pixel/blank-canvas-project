@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Use TanStack Start file-based routing and Tailwind semantic tokens; the home page lives in src/routes/index.tsx to keep the project aligned with its supported stack.
