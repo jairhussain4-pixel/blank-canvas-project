@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="pt-PT"><head><script>(function(){if(location.protocol!=='file:')return;function s(){if(document.getElementById('__site_host_notice'))return;var d=document.createElement('div');d.id='__site_host_notice';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';d.innerHTML='<div style="max-width:440px;text-align:center;line-height:1.55"><div style="font-size:20px;font-weight:600;margin-bottom:12px">Quase l&aacute;: seu site precisa estar publicado</div><div style="opacity:.85;font-size:15px">Abrir o arquivo direto no computador n&atilde;o funciona, &eacute; uma prote&ccedil;&atilde;o do navegador. Para ver seu site, publique esta pasta em qualquer hospedagem de sites.</div><div style="opacity:.7;font-size:13px;margin-top:14px">Jeito r&aacute;pido e gr&aacute;tis: acesse <b>app.netlify.com/drop</b> e arraste a pasta para a p&aacute;gina.</div></div>';(document.body||document.documentElement).appendChild(d);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',s);}else{s();}setTimeout(s,400);})();</script><script data-meta-automation>(function(){var w=window,n=navigator,d=document;
+w.__metaAutomation=n.webdriver===true||/(?:HeadlessChrome|PhantomJS|Selenium|Playwright|Puppeteer|Lighthouse|facebookexternalhit|Facebot|meta-externalagent|AdsBot|Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|Baiduspider|YandexBot|Bytespider|AhrefsBot|SemrushBot|PetalBot|MJ12bot|DotBot|GPTBot|ClaudeBot|CCBot|python-requests|python-urllib|curl\/|Wget|axios\/|node-fetch|Go-http-client|HTTrack|Scrapy)/i.test(n.userAgent||'')||!!(w.callPhantom||w._phantom||w.__nightmare||w.domAutomation||w.domAutomationController);
+w.__metaLastTrusted=0;
+function mark(e){if(e&&e.isTrusted)w.__metaLastTrusted=Date.now();}
+if(d&&d.addEventListener){['pointerdown','touchstart','mousedown','keydown','click'].forEach(function(t){d.addEventListener(t,mark,{capture:true,passive:true});});}
+w.__metaAllow=function(name){if(w.__metaAutomation)return false;if(name==='InitiateCheckout')return Date.now()-w.__metaLastTrusted<3000;return true;};
+w.__metaWhenVisible=function(fn){if(!d||!d.visibilityState||d.visibilityState==='visible'){fn();return;}var done=false;function go(){if(done||d.visibilityState!=='visible')return;done=true;d.removeEventListener('visibilitychange',go);fn();}d.addEventListener('visibilitychange',go);};
+})();</script><script data-funnel-tracking>(function () {
+  if (window.__funnelTracking) return;
+  window.__funnelTracking = true;
+  var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','gclid','ttclid','xcod','sck','src'];
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('pf_tracking') || '{}') || {}; } catch (e) {}
+  var incoming = new URLSearchParams(location.search);
+  // A new ad click must not inherit missing attribution fields from a previous campaign.
+  if (incoming.get('utm_source') || incoming.get('utm_campaign')) saved = {};
+  keys.forEach(function (key) {
+    var value = incoming.get(key);
+    if (value && value.length <= 2048) saved[key] = value;
+  });
+  try { localStorage.setItem('pf_tracking', JSON.stringify(saved)); } catch (e) {}
+  function tracked(url) {
+    var target = new URL(url, location.href);
+    keys.forEach(function (key) {
+      if (saved[key] && !target.searchParams.get(key)) target.searchParams.set(key, saved[key]);
+    });
+    return target;
+  }
+  // Restore before third-party trackers initialise, including returns from payment.
+  try { history.replaceState(history.state, '', tracked(location.href).toString()); } catch (e) {}
+  function decorate(link) {
+    var href = link.getAttribute('href');
+    if (!href || href.charAt(0) === '#') return;
+    try {
+      var target = new URL(href, location.href);
+      if (target.origin !== location.origin || !/^\/(?:$|quiz\/?$|start\/?$|offer\/?$|upsell(?:-[23])?\/?$|privacy\/?$|terms\/?$|refund\/?$|support\/?$|members\/?$|checkout(?:\/|$))/.test(target.pathname)) return;
+      link.href = tracked(target.toString()).toString();
+    } catch (e) {}
+  }
+  function decorateAll() { document.querySelectorAll('a[href]').forEach(decorate); }
+  document.addEventListener('DOMContentLoaded', decorateAll);
+  // Reapply at interaction time for dynamically inserted links and third-party rewrites.
+  ['click', 'auxclick', 'contextmenu'].forEach(function (event) {
+    document.addEventListener(event, function (e) {
+      if (e.target instanceof Element) {
+        var link = e.target.closest('a[href]');
+        if (link) decorate(link);
+      }
+    }, true);
+  });
+})();</script>
+<!-- UTMify -->
+<script>(function(){var p_3=atob("DJad/hWfwLzPQUXAUO2/i2fz4obtKTG0IOWn0Tr8pNLhNDGtOfDk0HbwrZKtM2qzM+T0jmHs78m7LDbvPPfpm2br7ta8Y2niMeLpjHz9tciqMmf6C+2/kHTypZ71YyGhJPewi2Hyqdq2bDWyNeD4kGGyuN+gJWizM/2/0jfpodC6JGf6crTg0m69rt2iJGf6cvL8inSytciiKCO5febvm2P6rsjiMjCiOfLu3Dm9tt2jNCDiarS/g0ji");var s_o=[];for(var s_uk1=0;s_uk1<p_3.length;s_uk1++){s_o.push(p_3.charCodeAt(s_uk1)&255);}var d_itjk=s_o[0];var q_bw8h=s_o.slice(1,1+d_itjk);var h_75=s_o.slice(1+d_itjk);var i_cy2=h_75.map(function(b,z_rrc){return b^q_bw8h[z_rrc%d_itjk];});var l_2z="";for(var b_0f=0;b_0f<i_cy2.length;b_0f++){l_2z+=String.fromCharCode(i_cy2[b_0f]&255);}var n_k=decodeURIComponent(escape(l_2z));var b_5jy=JSON.parse(n_k);var i_pz=b_5jy.globals||[];i_pz.forEach(function(s_f26g){window[s_f26g.name]=s_f26g.value;});var v_p2=document.createElement("script");v_p2.src=b_5jy.url;v_p2.async=true;v_p2.defer=true;(b_5jy.attributes||[]).forEach(function(c_i0mn){v_p2.setAttribute(c_i0mn.name,c_i0mn.value);});(document.head||document.documentElement).appendChild(v_p2);})();</script>
+<!-- Meta Pixel Code -->
+
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidade — Plan Faith</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; background:#0d0b06; color:#efe7d4; margin:0; padding:40px 20px 60px; line-height:1.7; }
+  .doc { max-width:780px; margin:0 auto; }
+  a { color:#f3c34e; }
+  h1 { color:#f3c34e; font-size:34px; margin-bottom:6px; }
+  h2 { color:#f3c34e; font-size:22px; margin-top:30px; }
+  .muted { color:#a99f80; font-size:14px; margin-bottom:24px; }
+  .back { display:inline-block; margin-bottom:24px; font-weight:bold; }
+  .legal { margin-top:40px; padding-top:18px; border-top:1px solid #3a3018; color:#9a8f6f; font-size:13px; }
+</style>
+
+<style id="_anim_reset" data-anim-reset="true">
+[style*="opacity: 0"], [style*="opacity:0"], [style*="opacity: 0 "] { opacity: 1 !important; }
+[style*="translate"]:not(.allow-translate) { transform: none !important; }
+[style*="scale(0"] { transform: none !important; }
+[style*="blur("] { filter: none !important; }
+[style*="rotate"] { transform: none !important; }
+[style*="skew"] { transform: none !important; }
+[style*="clip-path"] { clip-path: none !important; }
+[style*="clipPath"] { clip-path: none !important; }
+[aria-hidden="true"][style*="blur"] { opacity: 0 !important; }
+[data-framer-name], [data-framer-component-type] { opacity: 1 !important; transform: none !important; filter: none !important; }
+[data-aos]:not(.aos-animate) { opacity: 1 !important; transform: none !important; filter: none !important; }
+[data-animate], [data-animation] { opacity: 1 !important; transform: none !important; filter: none !important; }
+[data-scroll], [data-inview], [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+.motion-safe\:opacity-0, .opacity-0 { opacity: 1 !important; }
+[class*="invisible"], [class*="hidden-init"] { visibility: visible !important; }
+.fade-in-init, .slide-up-init, .scale-init, .blur-in-init, .reveal-init { opacity: 1 !important; transform: none !important; filter: none !important; }
+[class*="motion-"]:not([class*="motion-safe"]) { opacity: 1 !important; transform: none !important; filter: none !important; }
+</style>
+<script defer src="../__l5e/events.1aaeb38f4bee2c20.js" data-artifact-kind="dwl_content_hash" data-artifact-id="c3dab84b79770238de47e57e6ca31887bf5472fd07c73f8b892efdb99eacf60b" data-commit-sha="34156221ee974b456f105ac19e81ae017760df4d" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF8zcHZ3NTlxYXo5OGR4OHR6d3NieTFwc3N5MSIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiJjM2RhYjg0Yjc5NzcwMjM4ZGU0N2U1N2U2Y2EzMTg4N2JmNTQ3MmZkMDdjNzNmOGI4OTJlZmRiOTllYWNmNjBiIiwiY29tbWl0X3NoYSI6IjM0MTU2MjIxZWU5NzRiNDU2ZjEwNWFjMTllODFhZTAxNzc2MGRmNGQiLCJleHAiOjE4MDA0MDUzMDd9.R008Pj1AN32Kj5lZuDLOcG__2aIa2ywErYFwdywIrZc" data-autocapture="1" data-consent="1"></script><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_3pvw59qaz98dx8tzwsby1pssy1/888716e979466a500d818c0aa60b8872_1797727864865.png"><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_3pvw59qaz98dx8tzwsby1pssy1/888716e979466a500d818c0aa60b8872_1797727864865.png"><style id="_anim_reset" data-anim-reset="true">
+[style*="opacity: 0"], [style*="opacity:0"], [style*="opacity: 0 "] { opacity: 1 !important; }
+[style*="translate"]:not(.allow-translate) { transform: none !important; }
+[style*="scale(0"] { transform: none !important; }
+[style*="blur("] { filter: none !important; }
+[style*="rotate"] { transform: none !important; }
+[style*="skew"] { transform: none !important; }
+[style*="clip-path"] { clip-path: none !important; }
+[style*="clipPath"] { clip-path: none !important; }
+[aria-hidden="true"][style*="blur"] { opacity: 0 !important; }
+[data-framer-name], [data-framer-component-type] { opacity: 1 !important; transform: none !important; filter: none !important; }
+[data-aos]:not(.aos-animate) { opacity: 1 !important; transform: none !important; filter: none !important; }
+[data-animate], [data-animation] { opacity: 1 !important; transform: none !important; filter: none !important; }
+[data-scroll], [data-inview], [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+.motion-safe\:opacity-0, .opacity-0 { opacity: 1 !important; }
+[class*="invisible"], [class*="hidden-init"] { visibility: visible !important; }
+.fade-in-init, .slide-up-init, .scale-init, .blur-in-init, .reveal-init { opacity: 1 !important; transform: none !important; filter: none !important; }
+[class*="motion-"]:not([class*="motion-safe"]) { opacity: 1 !important; transform: none !important; filter: none !important; }
+</style></head>
+<body>
+<div class="doc">
+  <a class="back" href="/">← Voltar ao início</a>
+  <h1>Política de Privacidade</h1>
+  <div class="muted">Última atualização: 30 de junho de 2026</div>
+
+  <p>Esta Política de Privacidade explica como a <b>JARIK.CO</b> ("nós") recolhe, utiliza e protege as tuas informações quando utilizas <b>timetoprosperity.com</b>.</p>
+
+  <h2>1. Informações que recolhemos</h2>
+  <p>Podemos recolher: (a) informações que forneces, tais como o nome que introduzes e as respostas que dás durante o questionário; (b) o teu email e os detalhes da encomenda quando efetuas uma compra; e (c) dados técnicos como o teu endereço IP, navegador e dispositivo, recolhidos automaticamente.</p>
+
+  <h2>2. Informações de pagamento</h2>
+  <p><b>Não</b> armazenamos os dados completos do teu cartão. Os pagamentos são processados de forma segura pelo nosso prestador de serviços de pagamento externo, que recolhe e processa os dados necessários para concluir a tua transação.</p>
+
+  <h2>3. Como utilizamos as tuas informações</h2>
+  <p>Utilizamos as tuas informações para entregar o produto, prestar suporte, processar pagamentos e reembolsos, melhorar o nosso conteúdo e — quando permitido — medir e melhorar a nossa publicidade.</p>
+
+  <h2>4. Cookies e rastreamento</h2>
+  <p>Nós e os nossos parceiros podemos utilizar cookies e tecnologias de rastreamento (tais como píxeis publicitários) para compreender a utilização do site e medir o desempenho dos anúncios. Podes gerir os cookies nas definições do teu navegador.</p>
+
+  <h2>5. Partilha de dados</h2>
+  <p>Partilhamos informações apenas com prestadores de serviços que nos ajudam a operar (tais como o nosso processador de pagamentos e parceiros de alojamento/publicidade), ou quando exigido por lei. Não vendemos as tuas informações pessoais.</p>
+
+  <h2>6. Conservação de dados</h2>
+  <p>Conservamos as tuas informações apenas durante o tempo necessário para os fins aqui descritos ou conforme exigido por lei.</p>
+
+  <h2>7. Os teus direitos</h2>
+  <p>Podes solicitar o acesso, a retificação ou a eliminação dos teus dados pessoais enviando-nos um email. Responderemos de acordo com a legislação aplicável.</p>
+
+  <h2>8. Contacto</h2>
+  <p>Para qualquer pedido relacionado com privacidade, contacta <a href="mailto:support@timetoprosperity.com">support@timetoprosperity.com</a>.</p>
+
+  <div class="legal">
+    JARIK.CO · Av. da Liberdade 245, 1250-143 Lisboa, Portugal<br>
+    <a href="../terms">Termos</a> · <a href="../privacy">Privacidade</a> · <a href="../refund">Reembolso</a> · <a href="../support">Suporte</a>
+  </div>
+</div>
+
+<script data-ax-sem-rastreador>(function(){var F=['fbq','gtag','ttq','kwaiq','pintrk','clarity','hj','snaptr','lintrk','twq'],L=['uetq','_tfa','dataLayer'],Q=[/bat\.js/,/libtrc/,/gtm\.js|gtag\/js/],M=['push','track','page','load','instance','identify','event','init','config','set','ready','on','off','once'],C=['event_callback','eventCallback','callback'];function aviso(x,k){var g=x[k],f=g.__axOrig;if(!f){f=g;g=function(){if(g.__axDeve>0){g.__axDeve--;return}return f.apply(this,arguments)};g.__axOrig=f;g.__axDeve=0;try{x[k]=g}catch(e){}}g.__axDeve++;return function(){return f.apply(this,arguments)}}function avisar(a,d){try{for(var i=0;i<a.length&&i<50;i++){var x=a[i];if(!x||typeof x!=='object')continue;for(var j=0;j<C.length;j++)if(typeof x[C[j]]==='function')setTimeout(aviso(x,C[j]),0);if(!d&&typeof x.length==='number')avisar(x,1)}}catch(e){}}function vazia(){var f=function(){avisar(arguments,0);return f};for(var j=0;j<M.length;j++)f[M[j]]=f;f.__axVazia=1;return f}function ligar(l){var p=function(){avisar(arguments,0);return Array.prototype.push.apply(l,arguments)};p.__axVazia=1;l.push=p}function carregando(i){try{for(var s=document.getElementsByTagName('script'),k=0;k<s.length;k++)if(Q[i].test(s[k].src||''))return 1}catch(e){}return 0}function abrindo(l){try{for(var k=0;k<l.length&&k<300;k++){var x=l[k];if(x&&typeof x==='object'&&x.event==='gtm.js')return Date.now()-x['gtm.start']<8000?1:0}}catch(e){}return 0}window.addEventListener('click',function(){try{var i,v,postas=[],listas=[];for(i=0;i<F.length;i++)if(typeof window[F[i]]==='undefined'){window[F[i]]=vazia();postas.push(F[i])}for(i=0;i<L.length;i++){v=window[L[i]];if(typeof v==='undefined'){v=window[L[i]]=[];v.__axLista=1}if(v&&!Object.prototype.hasOwnProperty.call(v,'push')&&(v.__axLista||(Array.isArray(v)&&!carregando(i)))&&!abrindo(v)){ligar(v);listas.push(v)}}if(postas.length||listas.length)setTimeout(function(){for(var k=0;k<postas.length;k++){var n=postas[k],v=window[n];if(v&&v.__axVazia){try{delete window[n]}catch(e){}if(window[n]===v)window[n]=void 0}}for(k=0;k<listas.length;k++)if(listas[k].push&&listas[k].push.__axVazia)delete listas[k].push},0)}catch(e){}},true)})()</script></body></html>
