@@ -31,7 +31,15 @@ const MIME_TYPES: Record<string, string> = {
   ".mp4": "video/mp4",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".txt": "text/plain; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
 };
+
+type ByteRange = { start: number; end: number };
 
 function safePublicPath(publicDir: string, urlPath: string): string | undefined {
   const decoded = decodeURIComponent(urlPath.split("?")[0] ?? "");
@@ -44,7 +52,55 @@ function safePublicPath(publicDir: string, urlPath: string): string | undefined 
   return resolved;
 }
 
-async function sendFile(res: ServerResponse, filePath: string, method: string): Promise<boolean> {
+function parseRangeHeader(
+  rangeHeader: string | undefined,
+  size: number,
+): ByteRange | "unsatisfiable" | undefined {
+  if (!rangeHeader) {
+    return undefined;
+  }
+
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+  if (!match) {
+    return undefined;
+  }
+
+  const startToken = match[1] ?? "";
+  const endToken = match[2] ?? "";
+  if (!startToken && !endToken) {
+    return undefined;
+  }
+
+  if (!startToken) {
+    const suffixLength = Number(endToken);
+    if (!Number.isFinite(suffixLength) || suffixLength <= 0) {
+      return "unsatisfiable";
+    }
+    const start = Math.max(size - suffixLength, 0);
+    return { start, end: size - 1 };
+  }
+
+  const start = Number(startToken);
+  const end = endToken ? Number(endToken) : size - 1;
+  if (
+    !Number.isFinite(start) ||
+    !Number.isFinite(end) ||
+    start < 0 ||
+    end < start ||
+    start >= size
+  ) {
+    return "unsatisfiable";
+  }
+
+  return { start, end: Math.min(end, size - 1) };
+}
+
+async function sendFile(
+  req: IncomingMessage,
+  res: ServerResponse,
+  filePath: string,
+  method: string,
+): Promise<boolean> {
   try {
     const info = await stat(filePath);
     if (!info.isFile()) {
@@ -52,10 +108,40 @@ async function sendFile(res: ServerResponse, filePath: string, method: string): 
     }
 
     const type = MIME_TYPES[extname(filePath).toLowerCase()] ?? "application/octet-stream";
-    res.statusCode = 200;
+    const range = parseRangeHeader(req.headers.range, info.size);
+
     res.setHeader("content-type", type);
-    res.setHeader("content-length", String(info.size));
+    res.setHeader("accept-ranges", "bytes");
     res.setHeader("cache-control", "no-cache");
+
+    if (range === "unsatisfiable") {
+      res.statusCode = 416;
+      res.setHeader("content-range", `bytes */${info.size}`);
+      res.end();
+      return true;
+    }
+
+    if (range) {
+      const chunkSize = range.end - range.start + 1;
+      res.statusCode = 206;
+      res.setHeader("content-range", `bytes ${range.start}-${range.end}/${info.size}`);
+      res.setHeader("content-length", String(chunkSize));
+      if (method === "HEAD") {
+        res.end();
+        return true;
+      }
+
+      await new Promise<void>((resolvePromise, reject) => {
+        const stream = createReadStream(filePath, { start: range.start, end: range.end });
+        stream.on("error", reject);
+        stream.on("end", resolvePromise);
+        stream.pipe(res);
+      });
+      return true;
+    }
+
+    res.statusCode = 200;
+    res.setHeader("content-length", String(info.size));
     if (method === "HEAD") {
       res.end();
       return true;
@@ -84,7 +170,7 @@ function attachFunnelMiddleware(publicDir: string) {
     const urlPath = (req.url ?? "/").split("?")[0] ?? "/";
     const pageFile = PAGE_FILES[urlPath];
     if (pageFile) {
-      const served = await sendFile(res, join(publicDir, pageFile), method);
+      const served = await sendFile(req, res, join(publicDir, pageFile), method);
       if (served) {
         return;
       }
@@ -92,7 +178,7 @@ function attachFunnelMiddleware(publicDir: string) {
 
     const assetPath = safePublicPath(publicDir, urlPath);
     if (assetPath) {
-      const served = await sendFile(res, assetPath, method);
+      const served = await sendFile(req, res, assetPath, method);
       if (served) {
         return;
       }
